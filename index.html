@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zashara - Investor Pitch Deck</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', 'Poppins', 'Open Sans', sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        
+        /* Print styles for PDF */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+                margin: 0;
+            }
+            .slide {
+                page-break-after: always;
+                page-break-inside: avoid;
+                break-inside: avoid;
+                box-shadow: none;
+                margin: 0;
+                border-radius: 0;
+            }
+            .print-button {
+                display: none;
+            }
+            .page-number {
+                display: block;
+            }
+        }
+        
+        .slide {
+            max-width: 1200px;
+            margin: 20px auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .slide-content {
+            padding: 60px;
+        }
+        
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #0066CC 0%, #00A3A3 100%);
+            color: white;
+            padding: 80px 60px;
+            text-align: center;
+        }
+        
+        .logo-placeholder {
+            width: 120px;
+            height: 120px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            font-size: 48px;
+        }
+        
+        h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: #0066CC;
+        }
+        
+        h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #1A365D;
+        }
+        
+        h4 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #0066CC;
+        }
+        
+        .tagline {
+            font-size: 24px;
+            opacity: 0.95;
+            font-style: italic;
+        }
+        
+        .date {
+            margin-top: 40px;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .stat-box {
+            text-align: center;
+            padding: 30px;
+            background: #F8FAFC;
+            border-radius: 15px;
+        }
+        
+        .stat-number {
+            font-size: 48px;
+            font-weight: bold;
+            color: #0066CC;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 16px;
+            color: #4A5568;
+        }
+        
+        /* Comparison Table */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+        }
+        
+        .comparison-table th,
+        .comparison-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #E2E8F0;
+        }
+        
+        .comparison-table th {
+            background: #0066CC;
+            color: white;
+            font-weight: 600;
+        }
+        
+        .comparison-table tr:hover {
+            background: #F0F7FF;
+        }
+        
+        .check {
+            color: #00C9A7;
+            font-weight: bold;
+        }
+        
+        .xmark {
+            color: #FF6B6B;
+        }
+        
+        /* Architecture Diagram */
+        .architecture {
+            background: #1A365D;
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+        
+        .layer {
+            background: rgba(255,255,255,0.1);
+            margin: 15px 0;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        /* Two Column Layout */
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin: 30px 0;
+        }
+        
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+        
+        .timeline-item {
+            display: flex;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .timeline-badge {
+            width: 60px;
+            height: 60px;
+            background: #0066CC;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+        
+        .timeline-content {
+            flex: 1;
+            padding: 20px;
+            background: #F8FAFC;
+            border-radius: 10px;
+        }
+        
+        /* Metrics Cards */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .metric-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        
+        .metric-value {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            background: #1A365D;
+            color: white;
+            margin-top: 40px;
+        }
+        
+        /* Print Button */
+        .print-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #0066CC;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: transform 0.3s;
+        }
+        
+        .print-button:hover {
+            transform: translateY(-3px);
+        }
+        
+        .page-number {
+            text-align: center;
+            font-size: 12px;
+            color: #718096;
+            margin-top: 20px;
+            display: none;
+        }
+        
+        @media print {
+            .print-button {
+                display: none;
+            }
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, #00C9A7 0%, #00C9A7 40%, transparent 60%);
+            padding: 0 5px;
+        }
+    </style>
+</head>
+<body>
+    <button class="print-button" onclick="window.print()">
+        📄 Save as PDF / Print
+    </button>
+
+    <!-- SLIDE 1: COVER -->
+    <div class="slide">
+        <div class="header">
+            <div class="logo-placeholder">
+                <span style="font-size: 48px;">🛒</span>
+            </div>
+            <h1>ZASHARA</h1>
+            <div class="tagline">Connecting Buyers & Sellers Directly<br>No Middlemen, Just Fair Trade</div>
+            <div class="date">Investor Pitch Deck | 2026</div>
+        </div>
+        <div class="slide-content">
+            <p style="text-align: center; font-size: 18px; color: #4A5568; margin-top: 20px;">
+                <strong>Confidential</strong> — For qualified investors only
+            </p>
+        </div>
+        <div class="page-number">1 / 24</div>
+    </div>
+
+    <!-- SLIDE 2: EXECUTIVE SUMMARY -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>📊 Executive Summary</h2>
+            
+            <div class="two-columns">
+                <div>
+                    <div class="stat-box" style="margin-bottom: 20px;">
+                        <div class="stat-number">$6.3T</div>
+                        <div class="stat-label">Global E-commerce Market (2024)</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">10%</div>
+                        <div class="stat-label">Platform Fee (vs 15-30% competitors)</div>
+                    </div>
+                </div>
+                <div>
+                    <div class="stat-box" style="margin-bottom: 20px;">
+                        <div class="stat-number">$20-50</div>
+                        <div class="stat-label">Annual Buyer Fee (First Year Free)</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">98%</div>
+                        <div class="stat-label">Projected Satisfaction Rate</div>
+                    </div>
+                </div>
+            </div>
+            
+            <h3>The Problem</h3>
+            <p>Traditional platforms charge 15-30% commissions, restrict communication, and delay seller payouts.</p>
+            
+            <h3>The Solution</h3>
+            <p><span class="highlight">Zashara</span> - Peer-to-peer marketplace with direct communication, 10% fees, and transparent pricing.</p>
+            
+            <h3>The Opportunity</h3>
+            <p>1% market share = <strong>$63 billion opportunity</strong></p>
+        </div>
+        <div class="page-number">2 / 24</div>
+    </div>
+
+    <!-- SLIDE 3: BUSINESS MODEL -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>💰 Business Model</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-number">10%</div>
+                    <div class="stat-label">Seller Commission<br>(after month 1)</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">$20-50</div>
+                    <div class="stat-label">Buyer Annual Fee<br>(after year 1)</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">$0</div>
+                    <div class="stat-label">Hidden Fees<br>100% Transparent</div>
+                </div>
+            </div>
+            
+            <h3>Revenue Streams</h3>
+            <ul style="margin-left: 30px; line-height: 2;">
+                <li>✅ Seller Commission: 10% of monthly sales</li>
+                <li>✅ Buyer Membership: $20-50/year</li>
+                <li>✅ Future: Featured listings, promoted products, premium analytics</li>
+            </ul>
+        </div>
+        <div class="page-number">3 / 24</div>
+    </div>
+
+    <!-- SLIDE 4: COMPETITIVE ADVANTAGE -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>🏆 Competitive Advantage</h2>
+            
+            <table class="comparison-table">
+                <thead>
+                    <tr><th>Platform</th><th>Seller Fee</th><th>Buyer Fee</th><th>Direct Communication</th></tr>
+                </thead>
+                <tbody>
+                    <tr style="background: #F0F7FF;"><td><strong>Zashara</strong></td><td><strong>10%</strong></td><td><strong>$20-50/year</strong></td><td class="check">✅ Yes</td></tr>
+                    <tr><td>Amazon</td><td>15%</td><td>$139/year</td><td class="xmark">❌ No</td></tr>
+                    <tr><td>eBay</td><td>13.25%</td><td>Free</td><td class="xmark">❌ Limited</td></tr>
+                    <tr><td>Etsy</td><td>9.5%</td><td>Free</td><td class="check">✅ Yes</td></tr>
+                    <tr><td>Shopify</td><td>2.9% + 30¢</td><td>N/A</td><td class="check">✅ Yes</td></tr>
+                </tbody>
+            </table>
+            
+            <h3>Why Zashara Wins</h3>
+            <ul style="margin-left: 30px; line-height: 1.8;">
+                <li>✅ <strong>5-10% lower fees</strong> than major competitors</li>
+                <li>✅ <strong>Direct communication</strong> - No restrictions, no algorithms</li>
+                <li>✅ <strong>True peer-to-peer</strong> - No middlemen interference</li>
+                <li>✅ <strong>Transparent pricing</strong> - No surprise fees</li>
+                <li>✅ <strong>Seller-controlled delivery</strong> - Flexible options</li>
+            </ul>
+        </div>
+        <div class="page-number">4 / 24</div>
+    </div>
+
+    <!-- SLIDE 5: TECHNICAL ARCHITECTURE -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>🏗️ Technical Architecture</h2>
+            
+            <div class="architecture">
+                <div class="layer">
+                    <strong>🖥️ USER BROWSER (HTML/CSS/JS)</strong><br>
+                    Main Website | Seller Dashboard | Buyer Dashboard
+                </div>
+                <div class="layer">
+                    <strong>🔗 API GATEWAY (Node.js/Express)</strong><br>
+                    Auth API | Product API | Order API | Payment API
+                </div>
+                <div class="layer">
+                    <strong>💾 DATABASE LAYER (PostgreSQL + Redis)</strong><br>
+                    Users (Encrypted) | Products | Orders | Messages | Payments
+                </div>
+            </div>
+            
+            <h3>Technology Stack</h3>
+            <div class="two-columns">
+                <div>
+                    <ul>
+                        <li><strong>Frontend:</strong> HTML5, CSS3, Bootstrap 5, JS</li>
+                        <li><strong>Backend:</strong> Node.js + Express.js</li>
+                        <li><strong>Database:</strong> PostgreSQL</li>
+                    </ul>
+                </div>
+                <div>
+                    <ul>
+                        <li><strong>Cache:</strong> Redis</li>
+                        <li><strong>Encryption:</strong> AES-256-GCM, bcrypt</li>
+                        <li><strong>Auth:</strong> JWT (JSON Web Tokens)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="page-number">5 / 24</div>
+    </div>
+
+    <!-- SLIDE 6: SECURITY ARCHITECTURE -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>🔒 Security Architecture</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-number">AES-256</div>
+                    <div class="stat-label">Encryption Standard</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">Login Attempts Before Lockout</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">15</div>
+                    <div class="stat-label">Minutes Lockout Duration</div>
+                </div>
+            </div>
+            
+            <h3>Security Layers</h3>
+            <ul>
+                <li><strong>Layer 1:</strong> HTTPS/TLS 1.3 - All traffic encrypted</li>
+                <li><strong>Layer 2:</strong> bcrypt password hashing (12+ salt rounds)</li>
+                <li><strong>Layer 3:</strong> AES-256-GCM for PII (names, emails, addresses)</li>
+                <li><strong>Layer 4:</strong> JWT with 15-minute expiration + refresh tokens</li>
+                <li><strong>Layer 5:</strong> Rate limiting (100 requests/minute)</li>
+                <li><strong>Layer 6:</strong> SQL injection & XSS protection</li>
+            </ul>
+            
+            <h3>Encrypted Data Fields</h3>
+            <ul>
+                <li>📧 Email addresses</li>
+                <li>👤 Full names and phone numbers</li>
+                <li>🏠 Shipping addresses</li>
+                <li>💳 Payment information (partial)</li>
+                <li>🏢 Business information (tax IDs)</li>
+            </ul>
+        </div>
+        <div class="page-number">6 / 24</div>
+    </div>
+
+    <!-- SLIDE 7: DATABASE SCHEMA -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>🗄️ Database Schema Overview</h2>
+            
+            <div class="two-columns">
+                <div>
+                    <h4>Core Tables (12 Total)</h4>
+                    <ul>
+                        <li>1. users - Authentication & roles</li>
+                        <li>2. user_profiles - Extended info (encrypted)</li>
+                        <li>3. products - Seller listings</li>
+                        <li>4. orders - Transactions</li>
+                        <li>5. order_items - Line items</li>
+                        <li>6. messages - Direct communication</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>&nbsp;</h4>
+                    <ul>
+                        <li>7. deliveries - Shipping management</li>
+                        <li>8. payments - Financial records</li>
+                        <li>9. reviews - Ratings & feedback</li>
+                        <li>10. sessions - Login management</li>
+                        <li>11. audit_logs - Security tracking</li>
+                        <li>12. notifications - User alerts</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="stat-box" style="background: #F0F7FF; margin-top: 20px;">
+                <div class="stat-number">50+</div>
+                <div class="stat-label">Database Indexes for Optimal Performance</div>
+            </div>
+        </div>
+        <div class="page-number">7 / 24</div>
+    </div>
+
+    <!-- SLIDE 8: USER FLOW -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>👥 User Flow Diagrams</h2>
+            
+            <h3>Onboarding Flow</h3>
+            <div class="architecture" style="background: #0066CC; padding: 20px;">
+                Sign Up → Verify Email → Choose Role → Dashboard → First Action
+            </div>
+            
+            <h3>Transaction Flow</h3>
+            <div class="architecture" style="background: #00A3A3; padding: 20px;">
+                Browse → Message Seller → Negotiate → Place Order → Payment → Deliver → Review
+            </div>
+            
+            <div class="two-columns">
+                <div class="stat-box">
+                    <div class="stat-number">2 min</div>
+                    <div class="stat-label">Average Signup Time</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">99.9%</div>
+                    <div class="stat-label">Email Delivery Success Rate</div>
+                </div>
+            </div>
+        </div>
+        <div class="page-number">8 / 24</div>
+    </div>
+
+    <!-- SLIDE 9: FINANCIAL PROJECTIONS -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>📈 Financial Projections (3-Year)</h2>
+            
+            <table class="comparison-table">
+                <thead><tr><th>Metric</th><th>Year 1</th><th>Year 2</th><th>Year 3</th></tr></thead>
+                <tbody>
+                    <tr><td>Buyers</td><td>10,000</td><td>50,000</td><td>250,000</td></tr>
+                    <tr><td>Active Sellers</td><td>2,000</td><td>10,000</td><td>50,000</td></tr>
+                    <tr><td>Gross Merchandise Value</td><td>$5M</td><td>$25M</td><td>$125M</td></tr>
+                    <tr><td>Platform Revenue</td><td>$150K</td><td>$2.5M</td><td>$12.5M</td></tr>
+                    <tr><td>Operating Costs</td><td>$200K</td><td>$1.5M</td><td>$5M</td></tr>
+                    <tr style="background: #F0F7FF;"><td><strong>Net Profit</strong></td><td><strong>($50K)</strong></td><td><strong>$1M</strong></td><td><strong>$7.5M</strong></td></tr>
+                </tbody>
+            </table>
+            
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-number">$8</div>
+                    <div class="stat-label">Customer Acquisition Cost (CAC)</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">$150</div>
+                    <div class="stat-label">Customer Lifetime Value (LTV)</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">18:1</div>
+                    <div class="stat-label">LTV:CAC Ratio</div>
+                </div>
+            </div>
+        </div>
+        <div class="page-number">9 / 24</div>
+    </div>
+
+    <!-- SLIDE 10: UNIT ECONOMICS -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>💰 Unit Economics</h2>
+            
+            <h3>Per Seller (Monthly)</h3>
+            <div class="architecture" style="background: #1A365D;">
+                Average Sales: $1,000 → Platform Fee (10%): $100 → Seller Net: $900
+            </div>
+            
+            <h3>Per Buyer (Annual)</h3>
+            <div class="architecture" style="background: #0066CC;">
+                Membership Fee: $20-50 → Average Spend: $500 → Fee as % of Spend: 4-10%
+            </div>
+            
+            <h3>Profitability Timeline</h3>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-badge">M1-6</div>
+                    <div class="timeline-content">Build MVP & Acquire First 1,000 Users</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-badge">M7-12</div>
+                    <div class="timeline-content">Scale to 10,000 Users → Break-Even</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-badge">Y2</div>
+                    <div class="timeline-content">$1M Profit → Series A Ready</div>
+                </div>
+            </div>
+        </div>
+        <div class="page-number">10 / 24</div>
+    </div>
+
+    <!-- SLIDE 11: DEVELOPMENT ROADMAP -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>🗺️ Development Roadmap</h2>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-badge">Phase 1</div>
+                    <div class="timeline-content">
+                        <strong>MVP (Weeks 1-4) ✅ COMPLETED</strong><br>
+                        Responsive website, auth, email verification, dashboards
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-badge">Phase 2</div>
+                    <div class="timeline-content">
+                        <strong>Database Integration (Weeks 5-8) 🔄 IN PROGRESS</strong><br>
+                        PostgreSQL, encryption, API development, JWT
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-badge">Phase 3</div>
+                    <div class="timeline-content">
+                        <strong>Payment Processing (Weeks 9-12)</strong><br>
+                        Stripe integration, escrow, automated payouts
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-badge">Phase 4</div>
+                    <div class="timeline-content">
+                        <strong>Advanced Features (Weeks 13-16)</strong><br>
+                        AI recommendations, mobile app, analytics
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-badge">Phase 5</div>
+                    <div class="timeline-content">
+                        <strong>Scaling (Months 5-6)</strong><br>
+                        Load balancing, CDN, database sharding, monitoring
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="page-number">11 / 24</div>
+    </div>
+
+    <!-- SLIDE 12: KEY METRICS & KPIs -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>📊 Key Performance Indicators (KPIs)</h2>
+            
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-value">10,000</div>
+                    <div>MAU by Month 6</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">$1M</div>
+                    <div>GMV by Month 6</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">5%</div>
+                    <div>Conversion Rate</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">70%</div>
+                    <div>3-Month Retention</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">50+</div>
+                    <div>Net Promoter Score</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">99.9%</div>
+                    <div>Platform Uptime</div>
+                </div>
+            </div>
+        </div>
+        <div class="page-number">12 / 24</div>
+    </div>
+
+    <!-- SLIDE 13: RISK ASSESSMENT -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>⚠️ Risk Assessment & Mitigation</h2>
+            
+            <table class="comparison-table">
+                <thead><tr><th>Risk</th><th>Probability</th><th>Impact</th><th>Mitigation</th></tr></thead>
+                <tbody>
+                    <tr><td>Security breach</td><td>Low</td><td>High</td><td>AES-256, audits, bug bounty</td></tr>
+                    <tr><td>Competition</td><td>Medium</td><td>High</td><td>Lower fees, direct communication</td></tr>
+                    <tr><td>Fraudulent transactions</td><td>Medium</td><td>Medium</td><td>Escrow, AI fraud detection</td></tr>
+                    <tr><td>Slow user growth</td><td>Low</td><td>Medium</td><td>Referral program, marketing</td></tr>
+                    <tr><td>Payment issues</td><td>Low</td><td>Medium</td><td>Multiple providers, fallbacks</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="page-number">13 / 24</div>
+    </div>
+
+    <!-- SLIDE 14: TEAM STRUCTURE -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>👥 Team Structure</h2>
+            
+            <div class="two-columns">
+                <div>
+                    <h3>Core Team (Year 1)</h3>
+                    <ul>
+                        <li>Founder/CEO - 1</li>
+                        <li>Full-Stack Developers - 2</li>
+                        <li>UI/UX Designer - 1</li>
+                        <li>Security Engineer - 1</li>
+                        <li>Marketing Manager - 1</li>
+                        <li>Customer Support - 2</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Advisory Board</h3>
+                    <ul>
+                        <li>Legal Counsel</li>
+                        <li>Security Expert</li>
+                        <li>Industry Mentor</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="stat-box" style="margin-top: 20px;">
+                <div class="stat-number">8</div>
+                <div class="stat-label">Core Team Members + Advisors</div>
+            </div>
+        </div>
+        <div class="page-number">14 / 24</div>
+    </div>
+
+    <!-- SLIDE 15: FUNDING REQUEST -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>💵 Funding Request</h2>
+            
+            <table class="comparison-table">
+                <thead><tr><th>Round</th><th>Amount</th><th>Use of Funds</th></tr></thead>
+                <tbody>
+                    <tr><td>Pre-Seed</td><td>$250,000</td><td>MVP development, market research</td></tr>
+                    <tr style="background: #F0F7FF;"><td><strong>Seed</strong></td><td><strong>$1,000,000</strong></td><td><strong>Team expansion, marketing, database</strong></td></tr>
+                    <tr><td>Series A</td><td>$5,000,000</td><td>Scaling, mobile app, international expansion</td></tr>
+                </tbody>
+            </table>
+            
+            <h3>Use of Seed Funds ($1M)</h3>
+            <ul>
+                <li>💻 Development (40%) - $400,000</li>
+                <li>📢 Marketing (30%) - $300,000</li>
+                <li>🏢 Operations (20%) - $200,000</li>
+                <li>💰 Reserve (10%) - $100,000</li>
+            </ul>
+        </div>
+        <div class="page-number">15 / 24</div>
+    </div>
+
+    <!-- SLIDE 16: EXIT STRATEGY -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>🎯 Exit Strategy</h2>
+            
+            <h3>Potential Acquisition Targets</h3>
+            <ul>
+                <li>Etsy - Similar craft/handmade marketplace</li>
+                <li>eBay - Peer-to-peer auction platform</li>
+                <li>Mercari - Mobile-first marketplace</li>
+                <li>Discogs - Niche collector marketplace</li>
+            </ul>
+            
+            <h3>Valuation Projections</h3>
+            <table class="comparison-table">
+                <thead><tr><th>Stage</th><th>Users</th><th>GMV</th><th>Valuation</th></tr></thead>
+                <tbody>
+                    <tr><td>Pre-Seed</td><td>1,000</td><td>$100K</td><td>$2M</td></tr>
+                    <tr><td>Seed</td><td>10,000</td><td>$1M</td><td>$10M</td></tr>
+                    <tr><td>Series A</td><td>100,000</td><td>$10M</td><td>$50M</td></tr>
+                    <tr><td>Acquisition</td><td>500,000</td><td>$50M</td><td>$250M+</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="page-number">16 / 24</div>
+    </div>
+
+    <!-- SLIDE 17: MARKET OPPORTUNITY -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>🌍 Market Opportunity</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-number">$6.3T</div>
+                    <div class="stat-label">Global E-commerce (2024)</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">25%</div>
+                    <div class="stat-label">D2C Growth YoY</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">2.7B</div>
+                    <div class="stat-label">Digital Buyers Worldwide</div>
+                </div>
+            </div>
+            
+            <h3>Target Market Segments</h3>
+            <ul>
+                <li>🛍️ Small Business Owners (50M+ globally)</li>
+                <li>🎨 Artisans & Handmade Sellers (10M+)</li>
+                <li>📦 Resellers & Thrifters (5M+)</li>
+                <li>💝 Conscious Consumers (100M+)</li>
+            </ul>
+        </div>
+        <div class="page-number">17 / 24</div>
+    </div>
+
+    <!-- SLIDE 18: TRACTION TO DATE -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>🚀 Traction to Date</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">MVP Complete</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">✅</div>
+                    <div class="stat-label">Email Verification Live</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">✅</div>
+                    <div class="stat-label">Role-Based Dashboards</div>
+                </div>
+            </div>
+            
+            <h3>Completed Features</h3>
+            <ul>
+                <li>✅ Responsive website with Bootstrap 5</li>
+                <li>✅ User authentication (signup/login)</li>
+                <li>✅ Email verification system</li>
+                <li>✅ Role selection (buyer/seller)</li>
+                <li>✅ Seller & Buyer dashboards</li>
+                <li>✅ Empty states with onboarding guidance</li>
+                <li>✅ Direct messaging system</li>
+                <li>✅ Security: 3-attempt login limit, 15-min lockout</li>
+                <li>✅ Brand colors (Zashara blue/teal theme)</li>
+            </ul>
+        </div>
+        <div class="page-number">18 / 24</div>
+    </div>
+
+    <!-- SLIDE 19: PRODUCT SCREENSHOTS -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>📱 Product Preview</h2>
+            
+            <div class="two-columns">
+                <div class="stat-box">
+                    <h3>🏠 Homepage</h3>
+                    <p style="color:#4A5568;">Clean, modern hero section with clear CTA</p>
+                    <div style="height: 150px; background: linear-gradient(135deg, #0066CC, #00A3A3); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white;">
+                        Zashara Hero Section
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <h3>📊 Seller Dashboard</h3>
+                    <p style="color:#4A5568;">Empty states with onboarding guidance</p>
+                    <div style="height: 150px; background: #F8FAFC; border-radius: 10px; border: 2px dashed #0066CC; display: flex; align-items: center; justify-content: center;">
+                        0 Products | $0 Revenue | Add First Product →
+                    </div>
+                </div>
+            </div>
+            
+            <div class="two-columns">
+                <div class="stat-box">
+                    <h3>🛒 Buyer Dashboard</h3>
+                    <p style="color:#4A5568;">Personalized recommendations (empty for new users)</p>
+                    <div style="height: 150px; background: #F8FAFC; border-radius: 10px; border: 2px dashed #00A3A3; display: flex; align-items: center; justify-content: center;">
+                        No Orders Yet | Start Shopping →
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <h3>💬 Messaging</h3>
+                    <p style="color:#4A5568;">Direct buyer-seller communication</p>
+                    <div style="height: 150px; background: #F8FAFC; border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                        Chat Interface
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="page-number">19 / 24</div>
+    </div>
+
+    <!-- SLIDE 20: WHY INVEST NOW -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>⭐ Why Invest Now?</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-number">🚀</div>
+                    <div class="stat-label">First-mover advantage in direct trade space</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">💰</div>
+                    <div class="stat-label">Clear path to profitability by Year 2</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">🛡️</div>
+                    <div class="stat-label">Enterprise-grade security from day 1</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">🌍</div>
+                    <div class="stat-label">Multi-trillion dollar addressable market</div>
+                </div>
+            </div>
+            
+            <h3>Investment Highlights</h3>
+            <ul>
+                <li>✅ MVP complete and tested</li>
+                <li>✅ Clear revenue model with competitive advantage</li>
+                <li>✅ Scalable architecture (PostgreSQL + Redis)</li>
+                <li>✅ Strong unit economics (LTV:CAC = 18:1)</li>
+                <li>✅ Experienced team with execution capability</li>
+                <li>✅ Multiple exit opportunities</li>
+            </ul>
+        </div>
+        <div class="page-number">20 / 24</div>
+    </div>
+
+    <!-- SLIDE 21: NEXT STEPS -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>📋 Next Steps</h2>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-badge">1</div>
+                    <div class="timeline-content">Technical review of current codebase</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-badge">2</div>
+                    <div class="timeline-content">Database deployment (PostgreSQL with encryption)</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-badge">3</div>
+                    <div class="timeline-content">API development (Node.js/Express)</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-badge">4</div>
+                    <div class="timeline-content">Security audit & penetration testing</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-badge">5</div>
+                    <div class="timeline-content">Beta launch (1,000 invite-only users)</div>
+                </div>
+            </div>
+            
+            <div class="stat-box" style="background: #F0F7FF;">
+                <p><strong>Target Beta Launch:</strong> 8 weeks from funding</p>
+                <p><strong>Public Launch:</strong> 16 weeks from funding</p>
+            </div>
+        </div>
+        <div class="page-number">21 / 24</div>
+    </div>
+
+    <!-- SLIDE 22: CONTACT INFORMATION -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>📞 Contact Information</h2>
+            
+            <div style="text-align: center; margin: 50px 0;">
+                <div class="stat-box" style="display: inline-block; width: 250px; margin: 10px;">
+                    <div class="stat-number">📧</div>
+                    <div>founder@zashara.com</div>
+                </div>
+                <div class="stat-box" style="display: inline-block; width: 250px; margin: 10px;">
+                    <div class="stat-number">🌐</div>
+                    <div>www.zashara.com</div>
+                </div>
+                <div class="stat-box" style="display: inline-block; width: 250px; margin: 10px;">
+                    <div class="stat-number">🐙</div>
+                    <div>github.com/zashara</div>
+                </div>
+            </div>
+            
+            <div style="background: #F8FAFC; padding: 30px; border-radius: 15px; text-align: center;">
+                <h3 style="color: #0066CC;">Schedule a Demo</h3>
+                <p>See Zashara in action. Contact us for a personalized walkthrough of the platform.</p>
+            </div>
+        </div>
+        <div class="page-number">22 / 24</div>
+    </div>
+
+    <!-- SLIDE 23: DISCLAIMER -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>⚖️ Disclaimer</h2>
+            
+            <p style="margin-bottom: 20px;">This presentation contains forward-looking statements that involve risks and uncertainties. Actual results may differ materially from those projected.</p>
+            
+            <p style="margin-bottom: 20px;">This document is confidential and intended solely for the use of the individual or entity to whom it is addressed. Any unauthorized review, use, disclosure, or distribution is prohibited.</p>
+            
+            <p>Financial projections are estimates based on current market conditions and should not be considered guarantees of future performance.</p>
+        </div>
+        <div class="page-number">23 / 24</div>
+    </div>
+
+    <!-- SLIDE 24: THANK YOU -->
+    <div class="slide">
+        <div class="header">
+            <div class="logo-placeholder">
+                <span style="font-size: 48px;">🌟</span>
+            </div>
+            <h1>Thank You</h1>
+            <div class="tagline">Let's Build the Future of Direct Trade Together</div>
+        </div>
+        <div class="slide-content">
+            <p style="text-align: center; font-size: 18px;">
+                <strong>Zashara</strong><br>
+                Connecting Buyers & Sellers Directly<br>
+                No Middlemen, Just Fair Trade
+            </p>
+        </div>
+        <div class="page-number">24 / 24</div>
+    </div>
+
+    <script>
+        // Automatic page numbering
+        document.querySelectorAll('.page-number').forEach((el, index) => {
+            el.textContent = `${index + 1} / ${document.querySelectorAll('.page-number').length}`;
+        });
+    </script>
+</body>
+</html>
